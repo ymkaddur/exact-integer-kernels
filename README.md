@@ -8,26 +8,24 @@ including when they are exact (no rounding, no saturation), how shifts compose, 
 rounding error, and the exact bits-per-weight accounting of the stored codes.
 
 Every statement below is proved by the Lean kernel. No file contains `sorry`, and every theorem
-depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. Status labels:
-**[L]** means proved in Lean, **refuted** means a counterexample is proved in Lean, and **open** marks
-a question that is stated precisely but not resolved here.
+depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. Labels: **[L]** new theorem or construction proved in Lean; **[L-known]** Lean formalization of a known result; **refuted** counterexample proved in Lean; **open** precise statement not resolved here.
 
 ## Contents
 
 | Module | Statement | Status |
 |--------|-----------|--------|
-| `ShiftReduction` | `R d v = ⌊v / 2^d⌋ = v >>> d` | [L] |
-| | `R a (R b v) = R (a + b) v`: consecutive shifts fuse into one | [L] |
-| | `R d (2^l z) = 2^(l-d) z` for `d ≤ l` (exact), and `R d (2^l z) = R (d - l) z` for `d ≥ l` | [L] |
-| | `0 ≤ v - 2^d R d v < 2^d` (truncation), and round-to-nearest error `≤ 2^(d-1)` | [L] |
-| `SharedBitCodes` | `z = 2^m q + a` with an `x`-bit code `q` and `a ∈ [0, 2^m)` is an `(x+m)`-bit signed integer | [L] |
-| | exact decoding `q = z / 2^m`, `a = z % 2^m`, and injectivity of `(q, a) ↦ z` | [L] |
-| | the kernel `clip_t(⌊⌊2^l z / 2^r⌋ / 2^δ⌋)` equals `clip_t(⌊2^l z / 2^(r+δ)⌋)` | [L] |
+| `ShiftReduction` | `R d v = ⌊v / 2^d⌋ = v >>> d` | [L-known] |
+| | `R a (R b v) = R (a + b) v`: consecutive shifts fuse into one | [L-known] |
+| | `R d (2^l z) = 2^(l-d) z` for `d ≤ l` (exact), and `R d (2^l z) = R (d - l) z` for `d ≥ l` | [L-known] |
+| | `0 ≤ v - 2^d R d v < 2^d` (truncation), and round-to-nearest error `≤ 2^(d-1)` | [L-known] |
+| `SharedBitCodes` | `z = 2^m q + a` with an `x`-bit code `q` and `a ∈ [0, 2^m)` is an `(x+m)`-bit signed integer | [L-known] |
+| | exact decoding `q = z / 2^m`, `a = z % 2^m`, and injectivity of `(q, a) ↦ z` | [L-known] |
+| | the kernel `clip_t(⌊⌊2^l z / 2^r⌋ / 2^δ⌋)` equals `clip_t(⌊2^l z / 2^(r+δ)⌋)` | [L-known] |
 | | effective factor law: if `r + δ ≤ l` and the value fits in `t` bits, the kernel is exactly `2^(l-r-δ) z` | [L] |
 | | if `r + δ ≥ l`, the kernel is one floor shift of `z` by `r + δ - l` bits, then saturation | [L] |
-| `GroupCorrection` | `∑ (ρ q_k + r_g(k)) ξ_k = ρ ∑ q_k ξ_k + ∑_g r_g ∑_(k∈g) ξ_k` in any commutative ring | [L] |
-| | product count `K + K/y` for `K` weights in groups of `y` | [L] |
-| `BitBudget` | storage `x + (m + n)/y` bits per weight; `2 + 2/4 = 5/2`, `4 + 4/8 = 9/2` | [L] |
+| `GroupCorrection` | `∑ (ρ q_k + r_g(k)) ξ_k = ρ ∑ q_k ξ_k + ∑_g r_g ∑_(k∈g) ξ_k` in any commutative ring | [L-known] |
+| | product count `K + K/y` for `K` weights in groups of `y` | [L-known] |
+| `BitBudget` | storage `x + (m + n)/y` bits per weight; `2 + 2/4 = 5/2`, `4 + 4/8 = 9/2` | [L-known] |
 | | 1-bit codes fit in `6/5` bpw iff `y ≥ 5(m + n)` | [L] |
 | | with a 1-bit base, scales, refinements and indices share at most `1/5` bpw | [L] |
 | | a 16-bit scale fits in that `1/5` bpw iff groups have at least 80 weights | [L] |
