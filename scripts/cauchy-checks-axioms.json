@@ -1,0 +1,42 @@
+{
+  "axioms": {
+    "CauchyChecks.clear_denominators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.degree_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.numerator_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.pole_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.sample_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.unique_with_corrupt_checks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CauchyChecks.zero_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "module_sha256": "41f17fc9b10530cf4a3ee668e38de81210509deba7ca0db0b6573b7f0d6441d3",
+  "warnings": 0
+}
